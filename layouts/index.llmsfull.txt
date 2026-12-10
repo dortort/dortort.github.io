@@ -9,7 +9,7 @@ This file is the complete Markdown corpus of {{ site.BaseURL }}: the author bio,
 
 ## About {{ $cv.Name }}
 
-{{ $cv.Name }} is a {{ replace $cv.Title " | " " and " }}. {{ trim (replaceRE `\s+` " " $cv.Background) " " }}
+{{ $cv.Name }} is a {{ index (split $cv.Title " | ") 0 }}. {{ trim (replaceRE `\s+` " " $cv.Background) " " }}
 
 - Certifications: {{ delimit $cv.Certifications ", " }}
 - Languages: {{ delimit $cv.Languages ", " }}
@@ -30,8 +30,14 @@ This file is the complete Markdown corpus of {{ site.BaseURL }}: the author bio,
 {{- end }}
 
 ### Experience
-{{ range $cv.Experience }}
+{{ range (append ($cv.EarlierExperience | default slice) $cv.Experience) }}
 - {{ .Position }}, {{ .Company }} ({{ .Duration }})
+{{- range .Engagements }}
+  - {{ .Name }}{{ with .Context }} ({{ . }}){{ end }}
+{{- range .Bullets }}
+    - {{ trim (replaceRE `\s+` " " .) " " }}
+{{- end }}
+{{- end }}
 {{- range .Responsibilities }}
   - {{ trim (replaceRE `\s+` " " .) " " }}
 {{- end }}

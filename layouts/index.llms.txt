@@ -4,7 +4,7 @@
 
 > {{ site.Params.description }}
 
-{{ $cv.Name }} is a {{ replace $cv.Title " | " " and " }}. {{ trim (replaceRE `\s+` " " $cv.Background) " " }}
+{{ $cv.Name }} is a {{ index (split $cv.Title " | ") 0 }}. {{ trim (replaceRE `\s+` " " $cv.Background) " " }}
 
 - Certifications: {{ delimit $cv.Certifications ", " }}
 - Languages: {{ delimit $cv.Languages ", " }}
