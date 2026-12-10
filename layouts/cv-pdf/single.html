@@ -281,47 +281,169 @@
             font-weight: 600;
             color: var(--primary);
         }
+
+        .pdf-job-title a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .pdf-responsibilities li,
+        .pdf-skill-category,
+        .pdf-job-header {
+            break-inside: avoid;
+        }
+
+        .pdf-job-header,
+        .pdf-section-title {
+            break-after: avoid;
+        }
+
+        .pdf-engagement {
+            margin-top: var(--pdf-item-gap);
+        }
+
+        .pdf-engagement-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0 8px;
+            margin-bottom: 2px;
+            break-after: avoid;
+        }
+
+        .pdf-engagement-name {
+            font-family: var(--font-display);
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .pdf-engagement-context {
+            font-family: var(--font-display);
+            font-size: 7.5pt;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .pdf-page-break {
+            break-before: page;
+        }
+
+        .pdf-section {
+            margin-bottom: var(--pdf-section-gap);
+        }
+
+        .pdf-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: calc(var(--pdf-item-gap) * 2) 24px;
+        }
+
+        .pdf-grid-tight {
+            gap: var(--pdf-resp-gap) 24px;
+        }
+
+        .pdf-card {
+            break-inside: avoid;
+        }
+
+        .pdf-project-description {
+            font-size: var(--pdf-font-size);
+            color: #2c3e50;
+        }
+
     </style>
 </head>
 
 <body>
     <div class="cv-pdf-content">
-        <!-- Header -->
-        <div class="pdf-header">
-            <div class="pdf-name">{{ hugo.Data.cv.Name }}</div>
-            <div class="pdf-title">{{ hugo.Data.cv.Title }}</div>
-            <div class="pdf-contact">
-                {{ range $i, $link := hugo.Data.cv.Links }}
-                {{ if $i }}<span class="sep">|</span>{{ end }}
-                <a href="{{ safeURL $link.Link }}">{{ $link.Display }}</a>
-                {{ end }}
+        <div class="pdf-page">
+            <div class="pdf-header">
+                <div class="pdf-name">{{ hugo.Data.cv.Name }}</div>
+                <div class="pdf-title">{{ hugo.Data.cv.Title }}</div>
+                <div class="pdf-contact">
+                    {{ range $i, $link := hugo.Data.cv.Links }}
+                    {{ if $i }}<span class="sep">|</span>{{ end }}
+                    <a href="{{ safeURL $link.Link }}">{{ $link.Display }}</a>
+                    {{ end }}
+                </div>
+            </div>
+
+            <div class="pdf-background">
+                {{ hugo.Data.cv.Background }}
+            </div>
+
+            <div class="pdf-body">
+                <div class="pdf-left">
+                    <div>
+                        <div class="pdf-section-title">Skills</div>
+                        {{ range hugo.Data.cv.Skills }}
+                        <div class="pdf-skill-category">
+                            <div class="pdf-skill-category-title">{{ .Category }}</div>
+                            <ul class="pdf-tags">
+                                {{ range .Items }}
+                                <li class="pdf-tag">{{ . }}</li>
+                                {{ end }}
+                            </ul>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <div class="pdf-right">
+                    <div>
+                        <div class="pdf-section-title">Experience</div>
+                        {{ range hugo.Data.cv.Experience }}
+                        {{ template "pdf-job" . }}
+                        {{ end }}
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Background -->
-        <div class="pdf-background">
-            {{ hugo.Data.cv.Background }}
-        </div>
-
-        <!-- Two-column body -->
-        <div class="pdf-body">
-            <!-- Left column: Skills -->
-            <div class="pdf-left">
-                <div>
-                    <div class="pdf-section-title">Skills</div>
-                    {{ range hugo.Data.cv.Skills }}
-                    <div class="pdf-skill-category">
-                        <div class="pdf-skill-category-title">{{ .Category }}</div>
-                        <ul class="pdf-tags">
-                            {{ range .Items }}
-                            <li class="pdf-tag">{{ . }}</li>
-                            {{ end }}
-                        </ul>
+        <div class="pdf-page pdf-page-break">
+            {{ with hugo.Data.cv.Projects }}
+            <div class="pdf-section">
+                <div class="pdf-section-title">Open Source</div>
+                <div class="pdf-grid-2">
+                    {{ range . }}
+                    <div class="pdf-card">
+                        <div class="pdf-job-header">
+                            <div class="pdf-job-title"><a href="{{ .Link }}">{{ .Name }}</a></div>
+                            <div class="pdf-job-duration">{{ .Tech }}</div>
+                        </div>
+                        <div class="pdf-project-description">{{ .Description }}</div>
                     </div>
                     {{ end }}
                 </div>
+            </div>
+            {{ end }}
 
-                <div>
+            {{ with hugo.Data.cv.Writing }}
+            <div class="pdf-section">
+                <div class="pdf-section-title">Selected Writing</div>
+                <div class="pdf-grid-2 pdf-grid-tight">
+                    {{ range . }}
+                    <div class="pdf-job-header">
+                        <div class="pdf-job-title"><a href="{{ .Link }}">{{ .Title }}</a></div>
+                        <div class="pdf-job-duration">{{ .Date }}</div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            {{ with hugo.Data.cv.EarlierExperience }}
+            <div class="pdf-section">
+                <div class="pdf-section-title">Earlier Experience</div>
+                {{ range . }}
+                {{ template "pdf-job" . }}
+                {{ end }}
+            </div>
+            {{ end }}
+
+            <div class="pdf-footer">
+                <div class="pdf-footer-section">
                     <div class="pdf-section-title">Languages</div>
                     <ul class="pdf-footer-list">
                         {{ range hugo.Data.cv.Languages }}
@@ -329,8 +451,7 @@
                         {{ end }}
                     </ul>
                 </div>
-
-                <div>
+                <div class="pdf-footer-section">
                     <div class="pdf-section-title">Certifications</div>
                     <ul class="pdf-footer-list">
                         {{ range hugo.Data.cv.Certifications }}
@@ -338,37 +459,13 @@
                         {{ end }}
                     </ul>
                 </div>
-
-                <div>
+                <div class="pdf-footer-section">
                     <div class="pdf-section-title">Education</div>
-                    {{ range hugo.Data.cv.Academics }}
-                    <div>
-                        <span class="pdf-edu-college">{{ .College }}</span>
-                        — <span>{{ .Degree }}</span>
-                        <br><span class="pdf-edu-year">{{ .Year }}</span>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-
-            <!-- Right column: Experience -->
-            <div class="pdf-right">
-                <div>
-                    <div class="pdf-section-title">Experience</div>
-                    {{ range hugo.Data.cv.Experience }}
-                    <div class="pdf-job">
-                        <div class="pdf-job-header">
-                            <div class="pdf-job-title">{{ .Position }}</div>
-                            <div class="pdf-job-duration">{{ .Duration }}</div>
-                        </div>
-                        {{ with .Company }}<div class="pdf-job-company">{{ . }}</div>{{ end }}
-                        <ul class="pdf-responsibilities">
-                            {{ range .Responsibilities }}
-                            <li>{{ . }}</li>
-                            {{ end }}
-                        </ul>
-                    </div>
-                    {{ end }}
+                    <ul class="pdf-footer-list">
+                        {{ range hugo.Data.cv.Academics }}
+                        <li><span class="pdf-edu-college">{{ .College }}</span> — {{ .Degree }}, <span class="pdf-edu-year">{{ .Year }}</span></li>
+                        {{ end }}
+                    </ul>
                 </div>
             </div>
         </div>
@@ -376,3 +473,33 @@
 </body>
 
 </html>
+
+{{ define "pdf-job" }}
+<div class="pdf-job">
+    <div class="pdf-job-header">
+        <div class="pdf-job-title">{{ .Position }}</div>
+        <div class="pdf-job-duration">{{ .Duration }}</div>
+    </div>
+    {{ with .Company }}<div class="pdf-job-company">{{ . }}</div>{{ end }}
+    {{ range .Engagements }}
+    <div class="pdf-engagement">
+        <div class="pdf-engagement-head">
+            <span class="pdf-engagement-name">{{ .Name }}</span>
+            {{ with .Context }}<span class="pdf-engagement-context">{{ . }}</span>{{ end }}
+        </div>
+        <ul class="pdf-responsibilities">
+            {{ range .Bullets }}
+            <li>{{ . }}</li>
+            {{ end }}
+        </ul>
+    </div>
+    {{ end }}
+    {{ with .Responsibilities }}
+    <ul class="pdf-responsibilities">
+        {{ range . }}
+        <li>{{ . }}</li>
+        {{ end }}
+    </ul>
+    {{ end }}
+</div>
+{{ end }}

@@ -11,6 +11,9 @@ const OUTPUT = process.argv.find(a => a.startsWith('--output='))?.split('=')[1] 
 // A4 dimensions in mm minus margins (12mm top/bottom, 15mm left/right)
 const A4_CONTENT_HEIGHT_MM = 297 - 12 - 12;
 
+// Each attempt reserves more slack per page, since print layout can run taller than screen layout
+const SAFETY_MARGINS_PX = [0, 16, 32, 48];
+
 // Baseline CSS custom property values
 const BASELINES = {
   '--pdf-section-gap': 12,
@@ -101,7 +104,7 @@ async function autoFit(page, targetHeightPx) {
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 
     const contentHeight = await page.evaluate(() => {
-      return document.querySelector('.cv-pdf-content').scrollHeight;
+      return Math.max(...[...document.querySelectorAll('.pdf-page')].map(el => el.scrollHeight));
     });
 
     const diff = contentHeight - targetHeightPx;
@@ -182,31 +185,36 @@ async function main() {
     await page.evaluate(() => document.fonts.ready);
     console.log('  fonts loaded');
 
-    // Auto-fit
-    console.log('  running auto-fit...');
-    await autoFit(page, a4HeightPx);
+    const expectedPages = await page.evaluate(() => document.querySelectorAll('.pdf-page').length);
+    console.log(`  expected pages: ${expectedPages}`);
 
-    // Generate PDF
     const margin = '12mm';
-    await page.pdf({
-      path: OUTPUT,
-      format: 'A4',
-      margin: { top: margin, bottom: margin, left: '15mm', right: '15mm' },
-      printBackground: true,
-      preferCSSPageSize: false,
-    });
+    let pageCount = 0;
+
+    for (const safetyMargin of SAFETY_MARGINS_PX) {
+      console.log(`  running auto-fit (safety margin ${safetyMargin}px)...`);
+      await autoFit(page, a4HeightPx - safetyMargin);
+
+      await page.pdf({
+        path: OUTPUT,
+        format: 'A4',
+        margin: { top: margin, bottom: margin, left: '15mm', right: '15mm' },
+        printBackground: true,
+        preferCSSPageSize: false,
+      });
+
+      pageCount = countPdfPages(readFileSync(OUTPUT));
+      console.log(`  page count: ${pageCount}`);
+
+      if (pageCount === expectedPages) break;
+    }
 
     console.log(`  PDF written to ${OUTPUT}`);
 
-    // Validate page count
-    const pdfBuffer = readFileSync(OUTPUT);
-    const pageCount = countPdfPages(pdfBuffer);
-    console.log(`  page count: ${pageCount}`);
-
-    if (pageCount !== 1) {
+    if (pageCount !== expectedPages) {
       throw new Error(
-        `PDF has ${pageCount} pages — expected exactly 1. ` +
-        `Adjust content or template to fit within a single A4 page.`
+        `PDF has ${pageCount} pages — expected exactly ${expectedPages}. ` +
+        `Adjust content or template so each .pdf-page fits within a single A4 page.`
       );
     }
 
