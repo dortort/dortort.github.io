@@ -1,5 +1,5 @@
 Name: Francis Eytan Dortort
-Title: Senior DevSecOps Engineer | Cloud Solutions Architect
+Title: Senior Cloud & Security Engineer | DevSecOps, AI Agent Security
 Links:
   - Display: francis@dortort.com
     Link: mailto:francis@dortort.com
@@ -10,155 +10,223 @@ Links:
   - Display: GitHub
     Link: https://github.com/dortort
 Background: |
-  Started as a full-stack developer, evolved into a cloud architect and DevSecOps lead
-  over 20 years. Co-founded and scaled a SaaS platform to $70K MRR on AWS. Now focused
-  on secure infrastructure at scale: Terraform, Kubernetes, CI/CD, and PCI-DSS/SOC2
-  compliance. CCSP certified. Equally comfortable writing TypeScript microservices and
-  designing multi-account AWS architectures.
+  Cloud architect and security engineer with 20 years across software, infrastructure
+  and security. I design multi-account AWS and multi-cloud platforms on Terraform and Kubernetes for
+  PCI-DSS and SOC 2 workloads, and build the security controls that run on them:
+  hardened CI/CD, signed releases, vulnerability management, and policy enforcement for
+  AI agents and MCP servers. Hands-on in Go, TypeScript and Python. CCSP certified.
+  Previously co-founder and CTO of a SaaS platform handling 3 million calls a week.
 Skills:
-  - Category: Cloud Platforms
+  - Category: Cloud & Architecture
     Items:
-      - AWS (EC2, S3, ECS, EKS, RDS, VPC, IAM, Lambda, CloudFront, Kinesis, EventBridge, X-Ray, Security Hub, GuardDuty)
+      - AWS (EKS, ECS, Lambda, IAM, VPC, RDS, ElastiCache, CloudFront, GuardDuty, Security Hub)
       - Azure
+      - GCP
       - Cloudflare
-  - Category: DevOps & Infrastructure as Code
+  - Category: Infrastructure as Code & Delivery
     Items:
-      - Kubernetes
       - Terraform
-      - Docker
-      - CloudFormation
+      - OpenTofu
+      - Kubernetes
       - Helm
-      - CDK
-      - Terragrunt
-      - Ansible
+      - Docker
       - ArgoCD
       - GitHub Actions
-      - Jenkins
-      - Bitbucket Pipelines
-      - Bamboo
       - GitLab CI
-      - Puppeteer
-      - Playwright
   - Category: Security & Compliance
     Items:
-      - Static & Dynamic Code Analysis
-      - Compliance (PCI-DSS, SOC2)
-      - Security Hardening
-      - CCSP
-      - Trivy
-      - Snyk
-      - OWASP
-      - Lacework
+      - PCI-DSS
+      - SOC 2
+      - Threat modeling
+      - OAuth 2.0 / OIDC
+      - SAST / DAST
+      - Image & dependency scanning
+      - IaC scanning
+      - Secrets scanning
+      - Supply chain (Sigstore, SBOM, provenance)
+      - OWASP Top 10
       - Vanta
+  - Category: AI & Agent Security
+    Items:
+      - Model Context Protocol (MCP)
+      - Tool-call policy enforcement
+      - Prompt-injection detection
+      - OPA / Cedar
+      - Claude Code
+      - Codex
+  - Category: Programming
+    Items:
+      - Go
+      - TypeScript
+      - Python
+      - Rust
+      - PHP
+      - Bash
   - Category: Observability
     Items:
       - OpenTelemetry
       - Datadog
       - Prometheus
       - Grafana
-      - ELK Stack
       - Sentry
-      - New Relic
-      - Dynatrace
       - PagerDuty
-  - Category: Programming & Scripting
-    Items:
-      - JavaScript (Node.js, React, Next.js, Vue)
-      - TypeScript
-      - Python
-      - Go
-      - Rust
-      - Bash
-      - PHP (Symfony)
-      - Linux
   - Category: Data Stores
     Items:
-      - Aurora
-      - RDS
-      - MongoDB
       - PostgreSQL
       - Redis
+      - MongoDB
       - Elasticsearch
       - Kafka
-      - Percona
-  - Category: Methodologies
-    Items:
-      - Site Reliability Engineering (SRE)
-      - GitOps
-      - Platform Engineering
-      - Agile / Scrum
 Languages:
   - English (Fluent)
   - French (Fluent)
 Certifications:
-  - CCSP (Certified Cloud Security Professional)
+  - CCSP (Certified Cloud Security Professional), 2023
 Academics:
   - College: Touro College
     Degree: B.S. Computer Science
     Year: 2002 - 2006
 Experience:
-  - Position: Consultant - DevSecOps & Full-stack Engineer
+  - Position: Consultant - Cloud Architecture & DevSecOps
     Company: Independent Practice
     Duration: Sep 2014 - Present
-    Responsibilities:
-      - |
-        DevOps Mentorship & CI/CD: Led the training and mentorship of a DevOps team, implementing
-        CI/CD pipeline automation and monitoring. Improved deployment frequency by 40%.
-        Established incident response SOPs, reducing MTTR by 30%.
-      - |
-        Containerization & Compliance: Dockerized a payments orchestration application,
-        improving portability and security. Implemented vulnerability management with automated
-        image scanning, lowering hosting and PCI-DSS/SOC2 compliance costs by 30%.
-      - |
-        Cloud Migration: Migrated on-premise infrastructure to AWS across multi-region,
-        multi-account architectures. Designed VPC topologies, IAM policies, auto-scaling,
-        and disaster recovery configurations using serverless and containerized workloads.
-      - |
-        Observability & Cost Optimization: Conducted comparative analyses of monitoring
-        platforms (Datadog, New Relic) to identify best-fit solutions per client requirements.
-        Reduced observability costs by auditing and tuning telemetry data pipelines,
-        eliminating low-value metric and log ingestion without sacrificing coverage.
-      - |
-        Infrastructure as Code: Refactored Terraform codebases for modularity and reusability,
-        enforcing compliance requirements and ensuring parity across environments. Led
-        end-to-end AWS re-architecture engagements — from analysis and design through
-        hands-on implementation — to improve scalability, performance, and reliability.
-      - |
-        Application Security Testing: Conducted pre-launch security assessments across web
-        applications, identifying and remediating critical vulnerabilities. Integrated
-        SAST/DAST tooling and OWASP ZAP into CI pipelines for continuous security validation.
-      - |
-        Platform Development: Designed and built internal APIs and services using TypeScript,
-        Node.js, and PHP (Symfony), backed by PostgreSQL, Redis, and Elasticsearch.
-        Established deployment workflows and containerized development environments.
+    Engagements:
+      - Name: Payments platform
+        Context: PCI-DSS and SOC 2 scope · about 1.5M transactions a week (about $60M)
+        Bullets:
+          - >-
+            Migrated the platform to a multi-account AWS architecture with no
+            customer-facing downtime, isolating cardholder-data workloads in dedicated
+            accounts to reduce PCI scope.
+          - >-
+            Containerized the payments orchestration application and built image scanning
+            and vulnerability management into the pipeline, cutting hosting and compliance
+            costs by 30%.
+          - >-
+            Implemented OAuth 2.0/OIDC to PCI-DSS and SOC 2 access-control requirements:
+            per-client scoped tokens on the partner API, single sign-on for staff, and no
+            long-lived cloud credentials in CI/CD.
+          - >-
+            Introduced security-focused AI code review on every pull request, alongside
+            SAST and dependency scanning; it catches vulnerabilities before human review
+            and shortened review turnaround.
+          - >-
+            Cut observability costs by about 40% by auditing and tuning telemetry
+            pipelines, removing low-value metrics and logs without losing coverage.
+      - Name: Blockchain
+        Context: Multi-cloud across AWS, Azure and GCP · multi-region EKS
+        Bullets:
+          - >-
+            Made threat modeling a required step for new features and ran pre-launch
+            security assessments, with every critical finding fixed before launch; the
+            external security testing that followed found no critical issues.
+          - >-
+            Integrated SAST/DAST tooling and OWASP ZAP into CI for continuous security
+            validation.
+          - >-
+            Hardened CI/CD so every release artifact is signed and verified before
+            deployment, dependencies are pinned, and credentials are blocked before they
+            reach the main branch.
+          - >-
+            Put permission guardrails around coding agents: tool allowlists and human
+            approval for destructive commands.
+      - Name: Video surveillance
+        Context: 7 environments · 10 AWS accounts · 100+ node production EKS
+        Bullets:
+          - >-
+            Migrated the platform to multi-region EKS and refactored its Terraform into
+            reusable modules, eliminating drift between environments.
+          - >-
+            Built the CI/CD pipelines that cut standing up a new environment from days to
+            hours, and used them to launch additional regions.
+          - >-
+            Owned security and privacy controls for the platform, plus the hardware supply
+            chain and mobile data connectivity for the video devices.
+      - Name: Adtech
+        Bullets:
+          - >-
+            Migrated workloads to multi-region EKS with no downtime, with automatic
+            failover that keeps serving through the loss of a region.
+          - >-
+            Operated Redis/ElastiCache clusters on the high-volume, low-latency path,
+            handling cluster failover and scaling without service interruption.
+      - Name: HR tech
+        Bullets:
+          - >-
+            Led incidents end to end, carried on-call and wrote postmortems; new incident
+            response SOPs cut MTTR by 30%.
+          - >-
+            Trained and mentored the DevOps team on CI/CD automation and monitoring,
+            raising deployment frequency by 40%.
+          - >-
+            Ran disaster recovery tests on the multi-region EKS platform.
+EarlierExperience:
   - Position: Co-founder & CTO
-    Company: PhoneCall
+    Company: PhoneCall (concurrent with consulting)
     Duration: Jan 2015 - Dec 2019
     Responsibilities:
-      - |
-        Built and Scaled a SaaS Platform: Led the development of a multi-tenant call center
-        SaaS application from the ground up, scaling it to handle 3 million calls per week
-        and generating $70K+ MRR.
-      - |
-        Architected for High Availability: Designed and implemented an auto-scaling, multi-tier,
-        microservices-based architecture using AWS Elastic Beanstalk, SQS, ECS, and CloudFront,
-        ensuring high availability and resilience.
+      - >-
+        Built a multi-tenant call center SaaS from the ground up to 3 million calls a week
+        and $70K+ MRR, on an auto-scaling microservices architecture (AWS ECS, SQS,
+        CloudFront).
   - Position: Tech Lead / CTO
     Company: 3999 SA
     Duration: Dec 2007 - Apr 2014
     Responsibilities:
-      - |
-        Delivered MVP & Secured Funding: Developed a Minimum Viable Product (MVP) for a
-        multi-channel local search engine (web and SMS), securing a 2.5M € seed funding round.
-      - |
-        Built & Led Engineering Team: Recruited, mentored, and managed a team of 7 engineers
-        across development and operations.
-      - |
-        Improved Search & Ranking: Led the rewrite of the core search engine, improving
-        query relevance and reducing response latency.
-      - |
-        Automated Data Pipeline: Built an automated data ingestion and aggregation pipeline,
-        processing multi-channel inputs (web, SMS, voice) to maintain data freshness.
-      - |
-        Introduced Agile and Automation: Implemented Agile/Scrum and CI/CD pipelines,
-        accelerating release cadence. Scaled a CMS to 18K active users.
+      - >-
+        Built the MVP of a multi-channel local search engine (web and SMS) that secured a
+        €2.5M seed round; recruited and led a team of 7 engineers.
+Projects:
+  - Name: stackorder
+    Link: https://github.com/stackorder/stackorder
+    Tech: Go
+    Description: >-
+      Terraform/OpenTofu orchestration on GitHub Actions. Plans each affected stack and
+      applies in dependency order, through a stateless server that holds no cloud
+      credentials.
+  - Name: wawarden
+    Link: https://github.com/dortort/wawarden
+    Tech: Go
+    Description: >-
+      Self-hosted WhatsApp gateway that gives AI agents per-client, per-chat scoped access
+      over MCP and REST. Releases ship SPDX SBOMs and Sigstore provenance; CI runs CodeQL,
+      daily govulncheck and OpenSSF Scorecard.
+  - Name: ai-tool-guard
+    Link: https://github.com/dortort/ai-tool-guard
+    Tech: TypeScript
+    Description: >-
+      Policy-enforcement middleware for AI SDK tool calls: allow/deny policies, human
+      approvals, prompt-injection detection, output redaction, rate limits and
+      OpenTelemetry tracing. Published on npm.
+  - Name: TaintGuard
+    Link: https://github.com/dortort/claude-plugins/tree/main/plugins/taint-guard
+    Tech: TypeScript
+    Description: >-
+      Claude Code mod that tracks which sensitive or untrusted sources have entered a
+      session and then refuses or gates risky tool calls, with an audit log. Defends
+      against prompt injection arriving in tool results.
+  - Name: agentry
+    Link: https://github.com/dortort/agentry
+    Tech: TypeScript
+    Description: >-
+      End-to-end test framework for AI agent tooling. Drives Claude Code, Codex and Gemini
+      CLIs headless, asserts on tool calls and files, and replays recorded runs in CI.
+  - Name: TADBench
+    Link: https://github.com/dortort/TADBench
+    Tech: Python
+    Description: >-
+      Reproducible benchmark of embedding-based prompt-injection detectors
+      (nearest-neighbour, outlier detection, cascade).
+Writing:
+  - Title: "Safe Tools, Unsafe Session: Why Agent Permissions Need History"
+    Link: https://dortort.com/posts/safe-tools-unsafe-session-why-agent-permissions-need-history/
+    Date: Nov 2026
+  - Title: "Agentic DevOps Security: Old IAM Failures at New Speed"
+    Link: https://dortort.com/posts/agentic-devops-security-old-iam-failures-at-new-speed/
+    Date: Aug 2026
+  - Title: "How Serverless Shrinks PCI Scope"
+    Link: https://dortort.com/posts/serverless-pci-dss-scope-reduction/
+    Date: Apr 2025
+  - Title: "Stop Scripting, Start Architecting: The OOP Approach to Terraform"
+    Link: https://dortort.com/posts/stop-scripting-start-architecting-terraform-oop/
+    Date: Jul 2025

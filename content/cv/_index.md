@@ -1,4 +1,4 @@
 ---
 title: "CV"
-description: "CV of Francis Eytan Dortort — Senior DevSecOps Engineer specializing in Terraform, AWS, Kubernetes, and cloud security."
+description: "CV of Francis Eytan Dortort — Senior Cloud & Security Engineer: cloud architecture, DevSecOps, and AI agent security on AWS, Terraform, and Kubernetes."
 ---
