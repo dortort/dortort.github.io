@@ -402,17 +402,17 @@
         </div>
 
         <div class="pdf-page pdf-page-break">
-            {{ with hugo.Data.cv.Projects }}
+            {{ with hugo.Data.projects }}
             <div class="pdf-section">
                 <div class="pdf-section-title">Open Source</div>
                 <div class="pdf-grid-2">
                     {{ range . }}
                     <div class="pdf-card">
                         <div class="pdf-job-header">
-                            <div class="pdf-job-title"><a href="{{ .Link }}">{{ .Name }}</a></div>
-                            <div class="pdf-job-duration">{{ .Tech }}</div>
+                            <div class="pdf-job-title"><a href="{{ .url }}">{{ .name }}</a></div>
+                            <div class="pdf-job-duration">{{ .tech }}</div>
                         </div>
-                        <div class="pdf-project-description">{{ .Description }}</div>
+                        <div class="pdf-project-description">{{ .description }}</div>
                     </div>
                     {{ end }}
                 </div>

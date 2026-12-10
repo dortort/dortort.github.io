@@ -176,47 +176,6 @@ EarlierExperience:
       - >-
         Built the MVP of a multi-channel local search engine (web and SMS) that secured a
         €2.5M seed round; recruited and led a team of 7 engineers.
-Projects:
-  - Name: stackorder
-    Link: https://github.com/stackorder/stackorder
-    Tech: Go
-    Description: >-
-      Terraform/OpenTofu orchestration on GitHub Actions. Plans each affected stack and
-      applies in dependency order, through a stateless server that holds no cloud
-      credentials.
-  - Name: wawarden
-    Link: https://github.com/dortort/wawarden
-    Tech: Go
-    Description: >-
-      Self-hosted WhatsApp gateway that gives AI agents per-client, per-chat scoped access
-      over MCP and REST. Releases ship SPDX SBOMs and Sigstore provenance; CI runs CodeQL,
-      daily govulncheck and OpenSSF Scorecard.
-  - Name: ai-tool-guard
-    Link: https://github.com/dortort/ai-tool-guard
-    Tech: TypeScript
-    Description: >-
-      Policy-enforcement middleware for AI SDK tool calls: allow/deny policies, human
-      approvals, prompt-injection detection, output redaction, rate limits and
-      OpenTelemetry tracing. Published on npm.
-  - Name: TaintGuard
-    Link: https://github.com/dortort/claude-plugins/tree/main/plugins/taint-guard
-    Tech: TypeScript
-    Description: >-
-      Claude Code mod that tracks which sensitive or untrusted sources have entered a
-      session and then refuses or gates risky tool calls, with an audit log. Defends
-      against prompt injection arriving in tool results.
-  - Name: agentry
-    Link: https://github.com/dortort/agentry
-    Tech: TypeScript
-    Description: >-
-      End-to-end test framework for AI agent tooling. Drives Claude Code, Codex and Gemini
-      CLIs headless, asserts on tool calls and files, and replays recorded runs in CI.
-  - Name: TADBench
-    Link: https://github.com/dortort/TADBench
-    Tech: Python
-    Description: >-
-      Reproducible benchmark of embedding-based prompt-injection detectors
-      (nearest-neighbour, outlier detection, cascade).
 Writing:
   - Title: "Safe Tools, Unsafe Session: Why Agent Permissions Need History"
     Link: https://dortort.com/posts/safe-tools-unsafe-session-why-agent-permissions-need-history/
