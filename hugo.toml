@@ -4,8 +4,8 @@ title = 'Francis Eytan Dortort'
 enableRobotsTXT = true
 
 [params]
-  description = "Technical blog by Francis Eytan Dortort — a Senior DevSecOps Engineer specializing in Terraform, AWS, Kubernetes, and cloud security."
-  tagline = "DevSecOps Engineer & Cloud Architect"
+  description = "Technical blog by Francis Eytan Dortort — a Senior Cloud & Security Engineer writing about Terraform, AWS, Kubernetes, DevSecOps, and AI agent security."
+  tagline = "Cloud & Security Engineer | DevSecOps, AI Agent Security"
   gtm_id = "GTM-MG75GRFF"
   default_social_image = "/images/og-default.png"
 
