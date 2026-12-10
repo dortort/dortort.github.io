@@ -1,35 +1,59 @@
-- name: dgossgen
-  url: https://github.com/dortort/dgossgen
-  description: Automatically generates dgoss test suites from Dockerfiles through static analysis, eliminating manual YAML boilerplate.
-  domain: Container Testing
+- name: stackorder
+  url: https://github.com/stackorder/stackorder
+  tech: Go
+  domain: Infrastructure as Code
+  description: Terraform/OpenTofu orchestration on GitHub Actions. Plans each affected stack and applies in dependency order, through a stateless server that holds no cloud credentials.
   features:
-    - Static analysis of multi-stage Dockerfiles with variable resolution
-    - Dynamic probe mode that builds and runs containers to collect evidence
-    - Confidence scoring with provenance comments explaining assertion origins
+    - Plans each affected stack and applies in dependency waves
+    - Stateless server that holds no cloud credentials
+    - OIDC-authenticated GitHub Actions and a Terraform provider
+
+- name: wawarden
+  url: https://github.com/dortort/wawarden
+  tech: Go
+  domain: AI Agent Gateway
+  description: Self-hosted WhatsApp gateway that gives AI agents per-client, per-chat scoped access over MCP and REST. Releases ship SPDX SBOMs and Sigstore provenance; CI runs CodeQL, daily govulncheck and OpenSSF Scorecard.
+  features:
+    - Per-client, per-chat scoped access over MCP and REST
+    - Releases ship SPDX SBOMs and Sigstore provenance
+    - CodeQL, daily govulncheck and OpenSSF Scorecard in CI
 
 - name: ai-tool-guard
   url: https://github.com/dortort/ai-tool-guard
-  description: Policy enforcement middleware for AI SDK tool calls — guards, approvals, rate limiting, and observability.
+  tech: TypeScript
   domain: AI Security
+  description: "Policy-enforcement middleware for AI SDK tool calls: allow/deny policies, human approvals, prompt-injection detection, output redaction, rate limits and OpenTelemetry tracing. Published on npm."
   features:
     - Rule-based allow/deny policies with argument validation via Zod schemas
     - Output filtering for secrets stripping and prompt-injection detection
     - OpenTelemetry integration for automatic instrumentation
 
-- name: betterleaks-action
-  url: https://github.com/dortort/betterleaks-action
-  description: GitHub Action that integrates Betterleaks secrets detection into CI/CD pipelines.
-  domain: Secret Detection
+- name: TaintGuard
+  url: https://github.com/dortort/claude-plugins/tree/main/plugins/taint-guard
+  tech: TypeScript
+  domain: AI Security
+  description: Claude Code mod that tracks which sensitive or untrusted sources have entered a session and then refuses or gates risky tool calls, with an audit log. Defends against prompt injection arriving in tool results.
   features:
-    - Smart scanning that auto-selects between git history and directory scans
-    - Cross-platform support for Linux, macOS, and Windows (x64 and ARM64)
-    - SARIF integration for GitHub Code Scanning
+    - Taint labels for sensitive and untrusted sources entering a session
+    - Policy decides whether a risky tool call is refused, confirmed or logged
+    - Audit log of every taint, refusal and declassification
 
-- name: claude-code-scheduler
-  url: https://github.com/dortort/claude-code-scheduler
-  description: Schedule recurring and one-time AI tasks with Claude Code using native OS schedulers.
-  domain: AI Automation
+- name: agentry
+  url: https://github.com/dortort/agentry
+  tech: TypeScript
+  domain: Agent Testing
+  description: End-to-end test framework for AI agent tooling. Drives Claude Code, Codex and Gemini CLIs headless, asserts on tool calls and files, and replays recorded runs in CI.
   features:
-    - Natural language scheduling with cron expression support
-    - Isolated execution using git worktrees to prevent working copy interference
-    - Built-in security with environment variable blocklists and sensitive file detection
+    - Drives Claude Code, Codex, Gemini and Antigravity CLIs headless
+    - Structural assertions on tool calls, files and token use
+    - Record once, then replay deterministically in CI
+
+- name: TADBench
+  url: https://github.com/dortort/TADBench
+  tech: Python
+  domain: AI Security Research
+  description: Reproducible benchmark of embedding-based prompt-injection detectors (nearest-neighbour, outlier detection, cascade).
+  features:
+    - Threat-prototype similarity search with FAISS
+    - Outlier detection with LOF, Isolation Forest and ECOD
+    - Published results matrix for reproducibility
