@@ -84,8 +84,8 @@ The generated PDF is written to `static/Francis_Eytan_Dortort_CV.pdf`.
 
 1. `scripts/generate-pdf.mjs` starts a local static server serving the `public/` directory.
 2. Puppeteer navigates to the `/cv-pdf/` page.
-3. A binary search adjusts CSS custom properties (spacing, line-height, gaps) to fit content within the A4 content area.
-4. The page is printed to PDF. The script validates the output is exactly one page.
+3. A binary search adjusts CSS custom properties (spacing, line-height, gaps) so that every `.pdf-page` block in the template fits within the A4 content area.
+4. The page is printed to PDF. The script validates the output has exactly one PDF page per `.pdf-page` block (currently two), retrying with more slack if print layout overflows.
 
 ## Deployment
 
