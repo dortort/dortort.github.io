@@ -72,6 +72,63 @@
                             </div>
                             <div class="timeline-right">
                                 <h3>{{ .Position }}</h3>
+                                {{ range .Engagements }}
+                                <h4 class="engagement-name">{{ .Name }}{{ with .Context }} <span class="engagement-context">{{ . }}</span>{{ end }}</h4>
+                                <ul>
+                                    {{ range .Bullets }}
+                                    <li>{{ . }}</li>
+                                    {{ end }}
+                                </ul>
+                                {{ end }}
+                                {{ with .Responsibilities }}
+                                <ul>
+                                    {{ range . }}
+                                    <li>{{ . }}</li>
+                                    {{ end }}
+                                </ul>
+                                {{ end }}
+                            </div>
+                        </article>
+                        {{ end }}
+                    </div>
+                </div>
+            </section>
+
+            {{ with hugo.Data.cv.Projects }}
+            <section class="projects">
+                <div class="section-label">04 — Open Source</div>
+                <div class="section-content">
+                    <h2>Open Source</h2>
+                    <div class="projects-grid">
+                        {{ range . }}
+                        <a href="{{ .Link }}" class="project-card" target="_blank" rel="noopener noreferrer" aria-label="{{ .Name }} — View on GitHub">
+                            <div class="project-card__header">
+                                <div class="project-card__name">{{ .Name }}</div>
+                                <span class="project-card__tech">{{ .Tech }}</span>
+                            </div>
+                            <p class="project-card__description">{{ .Description }}</p>
+                            <span class="read-more">View on GitHub</span>
+                        </a>
+                        {{ end }}
+                    </div>
+                </div>
+            </section>
+            {{ end }}
+
+            {{ with hugo.Data.cv.EarlierExperience }}
+            <section class="experience">
+                <div class="section-label">05 — Earlier</div>
+                <div class="section-content">
+                    <h2>Earlier Experience</h2>
+                    <div class="timeline">
+                        {{ range . }}
+                        <article class="timeline-item">
+                            <div class="timeline-left">
+                                <span class="duration">{{ .Duration }}</span>
+                                <span class="company">{{ .Company }}</span>
+                            </div>
+                            <div class="timeline-right">
+                                <h3>{{ .Position }}</h3>
                                 <ul>
                                     {{ range .Responsibilities }}
                                     <li>{{ . }}</li>
@@ -83,9 +140,10 @@
                     </div>
                 </div>
             </section>
+            {{ end }}
 
             <section class="credentials">
-                <div class="section-label">04 — Credentials</div>
+                <div class="section-label">06 — Credentials</div>
                 <div class="section-content">
                     <h2>Credentials</h2>
                     <div class="credentials-grid">
@@ -123,7 +181,7 @@
                 </div>
             </section>
             <section class="latest-posts">
-                <div class="section-label">05 — Writing</div>
+                <div class="section-label">07 — Writing</div>
                 <div class="section-content">
                     <h2>Latest Posts</h2>
                     <div class="posts-container">
