@@ -10,7 +10,7 @@ This repository contains the source code for my personal website and blog, built
 ## Overview
 
 - **Author:** Francis Eytan Dortort
-- **Role:** Senior DevSecOps Engineer | Cloud Solutions Architect
+- **Role:** Senior Cloud & Security Engineer | DevSecOps, AI Agent Security
 - **Content:** Technical blog posts, CV, and portfolio.
 
 ## Tech Stack
