@@ -94,19 +94,19 @@
                 </div>
             </section>
 
-            {{ with hugo.Data.cv.Projects }}
+            {{ with hugo.Data.projects }}
             <section class="projects">
                 <div class="section-label">04 — Open Source</div>
                 <div class="section-content">
                     <h2>Open Source</h2>
                     <div class="projects-grid">
                         {{ range . }}
-                        <a href="{{ .Link }}" class="project-card" target="_blank" rel="noopener noreferrer" aria-label="{{ .Name }} — View on GitHub">
+                        <a href="{{ .url }}" class="project-card" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} — View on GitHub">
                             <div class="project-card__header">
-                                <div class="project-card__name">{{ .Name }}</div>
-                                <span class="project-card__tech">{{ .Tech }}</span>
+                                <div class="project-card__name">{{ .name }}</div>
+                                <span class="project-card__tech">{{ .tech }}</span>
                             </div>
-                            <p class="project-card__description">{{ .Description }}</p>
+                            <p class="project-card__description">{{ .description }}</p>
                             <span class="read-more">View on GitHub</span>
                         </a>
                         {{ end }}
