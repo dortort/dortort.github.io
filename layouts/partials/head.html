@@ -43,6 +43,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- /* Advertise only the site-wide feed so every page links one RSS URL, not its section/term feed. */}}
+{{- with site.Home.OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- end }}
 {{- if .Params.robots -}}
 <meta name="robots" content="{{ .Params.robots }}">
 {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
