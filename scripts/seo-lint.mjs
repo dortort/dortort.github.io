@@ -44,6 +44,18 @@ function extractDescription(html) {
   return m ? m[1] : null;
 }
 
+// Returns the attributes of every <link> tag. Handles the unquoted attribute
+// values that `hugo --minify` produces (e.g. rel=alternate).
+function extractLinks(html) {
+  return [...html.matchAll(/<link\b([^>]*)>/gi)].map(([, attrString]) => {
+    const attrs = {};
+    for (const [, name, dq, sq, bare] of attrString.matchAll(/([^\s=\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
+      attrs[name.toLowerCase()] = dq ?? sq ?? bare ?? '';
+    }
+    return attrs;
+  });
+}
+
 function isTagPage(filePath) {
   return filePath.includes('/tags/');
 }
@@ -117,6 +129,38 @@ for (const { rel, html, filePath } of pages) {
   const desc = extractDescription(html);
   if (desc && desc.length > 160) {
     warn(`Description too long (${desc.length} chars): ${desc.slice(0, 80)}...\n  ${rel}`);
+  }
+}
+
+// 7. RSS auto-discovery: every page advertises exactly one RSS feed, the
+// site-wide feed, and plain-text outputs (llms.txt) are never advertised.
+console.log('\n--- Checking RSS auto-discovery links ---');
+const siteFeedPath = join(PUBLIC, 'index.xml');
+const siteFeedUrl = existsSync(siteFeedPath)
+  ? readFileSync(siteFeedPath, 'utf8').match(/<atom:link href="([^"]+)" rel="self"/)?.[1]
+  : null;
+if (!siteFeedUrl) {
+  error(`Site RSS feed or its atom:link self URL not found: ${siteFeedPath}`);
+} else {
+  const homePath = join(PUBLIC, 'index.html');
+  if (!pages.some(({ filePath }) => filePath === homePath)) {
+    error(`Home page not found: ${homePath}`);
+  }
+  for (const { rel, html, filePath } of pages) {
+    if (isExcluded(filePath, html)) continue;
+    const alternates = extractLinks(html)
+      .filter(attrs => (attrs.rel || '').toLowerCase().split(/\s+/).includes('alternate'));
+    const rssLinks = alternates.filter(attrs => attrs.type === 'application/rss+xml');
+    if (rssLinks.length !== 1) {
+      error(`Expected 1 RSS auto-discovery link, found ${rssLinks.length}: ${rel}`);
+    } else if (rssLinks[0].href !== siteFeedUrl) {
+      error(`RSS auto-discovery link points to ${rssLinks[0].href}, expected ${siteFeedUrl}: ${rel}`);
+    }
+    for (const attrs of alternates) {
+      if (attrs.type === 'text/plain') {
+        error(`Unexpected plain-text alternate link to ${attrs.href}: ${rel}`);
+      }
+    }
   }
 }
 
